@@ -1,0 +1,99 @@
+@page "/message"
+@rendermode InteractiveServer
+
+<PageTitle>متن دعوت مهمان</PageTitle>
+
+<main class="desk">
+    <header class="intro">
+        <p class="kicker">فقط برای شما</p>
+        <h1>متن دعوت مهمان</h1>
+        <p>نام و نام خانوادگی مهمان را بنویسید. متن آماده می‌شود و لینک، کارت عروسی را باز می‌کند. این صفحه روی خود کارت دیده نمی‌شود.</p>
+    </header>
+
+    <form class="form" @onsubmit="Generate" @onsubmit:preventDefault>
+        <label>
+            نام
+            <input @bind="_first" @bind:event="oninput" @bind:after="ResetCopy" autocomplete="given-name" placeholder="مثلاً علی" />
+        </label>
+        <label>
+            نام خانوادگی
+            <input @bind="_last" @bind:event="oninput" @bind:after="ResetCopy" autocomplete="family-name" placeholder="مثلاً رضایی" />
+        </label>
+        <button type="submit">ساختن متن</button>
+    </form>
+
+    @if (_asked && Message is null)
+    {
+        <p class="warn" role="alert">نام و نام خانوادگی را هر دو بنویسید.</p>
+    }
+
+    @if (Message is not null)
+    {
+        <section class="result" aria-live="polite">
+            <div class="result-head">
+                <h2>متن آماده</h2>
+                <button type="button" class="copy" @onclick="Copy">@(_copied ? "کپی شد" : "کپی متن")</button>
+            </div>
+            <textarea readonly rows="12" value="@Message"></textarea>
+            @if (_copyFailed)
+            {
+                <p class="warn">کپی خودکار انجام نشد. متن را از کادر انتخاب کنید و کپی کنید.</p>
+            }
+            <p class="link-line">
+                لینک کارت:
+                <a href="/">@_cardUrl</a>
+            </p>
+        </section>
+    }
+</main>
+
+@code {
+    private string _first = "";
+    private string _last = "";
+    private string _cardUrl = "";
+    private bool _asked;
+    private bool _copied;
+    private bool _copyFailed;
+
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+
+    [Inject]
+    private IJSRuntime Js { get; set; } = default!;
+
+    private string FullName => $"{_first.Trim()} {_last.Trim()}".Trim();
+
+    private string? Message =>
+        string.IsNullOrWhiteSpace(_first) || string.IsNullOrWhiteSpace(_last)
+            ? null
+            : $"{FullName} عزیز،\n\n{InvitationContent.GroomName} و {InvitationContent.BrideName} با شوق فراوان شما را به جشن ازدواجشان دعوت می‌کنند. بودن شما کنار ما، این روز را کامل می‌کند.\n\n{InvitationContent.CeremonyDateText}\nساعت {InvitationContent.CeremonyTimeText}\n{InvitationContent.VenueName}\n\nکارت عروسی را از این لینک باز کنید:\n{_cardUrl}";
+
+    protected override void OnInitialized()
+    {
+        _cardUrl = Navigation.ToAbsoluteUri("/").ToString();
+    }
+
+    private void ResetCopy()
+    {
+        _copied = false;
+        _copyFailed = false;
+    }
+
+    private void Generate()
+    {
+        _asked = true;
+        _copied = false;
+        _copyFailed = false;
+    }
+
+    private async Task Copy()
+    {
+        if (Message is null)
+        {
+            return;
+        }
+
+        _copied = await Js.InvokeAsync<bool>("weddingCopy", Message);
+        _copyFailed = !_copied;
+    }
+}

@@ -13,7 +13,7 @@ public static class InvitationContent
     public const string ClosingLine = "حضور گرم شما این شب را کامل می‌کند.";
 
     public static readonly DateTimeOffset CeremonyAt =
-        new(2026, 12, 18, 19, 30, 0, new TimeSpan(3, 30, 0));
+        new(2026, 12, 18, 16, 0, 0, new TimeSpan(3, 30, 0));
 
     private static readonly PersianCalendar Calendar = new();
 
@@ -29,25 +29,25 @@ public static class InvitationContent
 
     public static string BrideInitial => FirstLetter(BrideName);
 
-    public static string CeremonyDateText
-    {
-        get
-        {
-            var local = CeremonyAt.DateTime;
-            var weekday = Weekdays[(int)Calendar.GetDayOfWeek(local)];
-            var day = PersianDigits.Format(Calendar.GetDayOfMonth(local));
-            var month = Months[Calendar.GetMonth(local)];
-            var year = PersianDigits.Format(Calendar.GetYear(local));
-            return $"{weekday} {day} {month} {year}";
-        }
-    }
+    public static string CeremonyWeekday => Weekdays[(int)Calendar.GetDayOfWeek(CeremonyAt.DateTime)];
+
+    public static string CeremonyDay => PersianDigits.Format(Calendar.GetDayOfMonth(CeremonyAt.DateTime));
+
+    public static string CeremonyMonth => Months[Calendar.GetMonth(CeremonyAt.DateTime)];
+
+    public static string CeremonyYear => PersianDigits.Format(Calendar.GetYear(CeremonyAt.DateTime));
+
+    public static string CeremonyDateText => $"{CeremonyWeekday} {CeremonyDay} {CeremonyMonth} {CeremonyYear}";
 
     public static string CeremonyTimeText
     {
         get
         {
             var local = CeremonyAt.ToOffset(new TimeSpan(3, 30, 0));
-            return $"{PersianDigits.Format(local.Hour)}:{PersianDigits.Format(local.Minute, 2)}";
+            var hour = PersianDigits.Format(local.Hour);
+            return local.Minute == 0
+                ? hour
+                : $"{hour}:{PersianDigits.Format(local.Minute, 2)}";
         }
     }
 

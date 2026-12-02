@@ -1,41 +1,36 @@
 .ticks {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.55rem;
+    gap: 0.45rem;
 }
 
 .tick {
-    background: #fffdf9;
+    background: rgba(255, 252, 249, 0.7);
     border: 1px solid var(--gold-soft);
-    border-radius: 2px;
-    padding: 0.85rem 0.2rem 0.7rem;
+    padding: 0.9rem 0.15rem 0.75rem;
     text-align: center;
 }
 
 .tick strong {
     display: block;
-    color: var(--burgundy);
-    font-size: 1.55rem;
+    color: var(--ink);
+    font-size: 1.45rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 .tick span {
     display: block;
-    margin-top: 0.2rem;
+    margin-top: 0.28rem;
     color: var(--muted);
     font-size: 0.72rem;
-    font-weight: 400;
 }
 
 .arrived {
     margin: 0;
     padding: 1rem;
     border: 1px solid var(--gold-soft);
-    background: #fffdf9;
     text-align: center;
     color: var(--burgundy);
-    font-size: 1.05rem;
 }

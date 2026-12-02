@@ -1,49 +1,100 @@
 (() => {
-    function bell(ctx, destination, frequency, start, duration) {
-        const tone = ctx.createOscillator();
-        const overtone = ctx.createOscillator();
-        const toneGain = ctx.createGain();
-        const overtoneGain = ctx.createGain();
+    const base = document.querySelector("base")?.href ?? `${location.origin}/`;
+    const music = new Audio(new URL("audio/bas-na-deyim.mp3", base).href);
+    music.preload = "auto";
+    music.loop = true;
+    music.volume = 0.85;
 
-        tone.type = "sine";
-        overtone.type = "sine";
-        tone.frequency.setValueAtTime(frequency, start);
-        overtone.frequency.setValueAtTime(frequency * 2.76, start);
-
-        toneGain.gain.setValueAtTime(0.0001, start);
-        toneGain.gain.exponentialRampToValueAtTime(0.2, start + 0.02);
-        toneGain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-
-        overtoneGain.gain.setValueAtTime(0.0001, start);
-        overtoneGain.gain.exponentialRampToValueAtTime(0.045, start + 0.012);
-        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, start + duration * 0.45);
-
-        tone.connect(toneGain).connect(destination);
-        overtone.connect(overtoneGain).connect(destination);
-        tone.start(start);
-        overtone.start(start);
-        tone.stop(start + duration + 0.05);
-        overtone.stop(start + duration + 0.05);
-    }
+    window.weddingCopy = async (text) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+        catch {
+            return false;
+        }
+    };
 
     function play() {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) {
-            return;
+        music.currentTime = 0;
+        const pending = music.play();
+        if (pending && pending.catch) {
+            pending.catch(() => { });
         }
-
-        const ctx = new AudioContext();
-        const master = ctx.createGain();
-        master.gain.value = 0.85;
-        master.connect(ctx.destination);
-
-        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 880, 1046.5];
-        notes.forEach((frequency, index) => {
-            bell(ctx, master, frequency, ctx.currentTime + 0.04 + index * 0.23, 1.7);
-        });
-
-        window.setTimeout(() => ctx.close(), 5500);
     }
+
+    window.weddingStage = {
+        _off: null,
+        attach(ref) {
+            this.detach();
+            let locked = false;
+            let startY = 0;
+            const move = (direction) => {
+                if (locked || !document.querySelector(".stage.is-open")) {
+                    return;
+                }
+
+                locked = true;
+                window.setTimeout(() => {
+                    locked = false;
+                }, 680);
+
+                try {
+                    const result = ref.invokeMethodAsync("Move", direction);
+                    if (result && result.catch) {
+                        result.catch(() => { });
+                    }
+                }
+                catch {
+                }
+            };
+            const wheel = (event) => {
+                if (!document.querySelector(".stage.is-open")) {
+                    return;
+                }
+
+                event.preventDefault();
+                if (Math.abs(event.deltaY) < 6) {
+                    return;
+                }
+
+                move(event.deltaY > 0 ? 1 : -1);
+            };
+            const touchStart = (event) => {
+                startY = event.changedTouches[0].clientY;
+            };
+            const touchEnd = (event) => {
+                if (!document.querySelector(".stage.is-open")) {
+                    return;
+                }
+
+                const delta = startY - event.changedTouches[0].clientY;
+                if (Math.abs(delta) < 34) {
+                    return;
+                }
+
+                move(delta > 0 ? 1 : -1);
+            };
+
+            window.addEventListener("wheel", wheel, { passive: false });
+            window.addEventListener("touchstart", touchStart, { passive: true });
+            window.addEventListener("touchend", touchEnd, { passive: true });
+            document.documentElement.style.overflow = "hidden";
+            this._off = () => {
+                window.removeEventListener("wheel", wheel);
+                window.removeEventListener("touchstart", touchStart);
+                window.removeEventListener("touchend", touchEnd);
+                document.documentElement.style.overflow = "";
+            };
+        },
+        detach() {
+            if (this._off) {
+                this._off();
+            }
+
+            this._off = null;
+        }
+    };
 
     document.addEventListener("click", (event) => {
         const opener = event.target.closest("[data-open-card]");

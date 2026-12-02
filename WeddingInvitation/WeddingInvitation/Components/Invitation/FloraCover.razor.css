@@ -1,0 +1,52 @@
+.flora-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.flora-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.sprig {
+    filter:
+        drop-shadow(0.65px 1px 0.45px rgba(132, 104, 78, 0.42))
+        drop-shadow(-0.6px -0.75px 0.15px rgba(255, 252, 247, 0.9));
+}
+
+.flora-seal {
+    position: absolute;
+    top: 47.5%;
+    left: 50%;
+    width: 21.5%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    filter:
+        drop-shadow(0 7px 8px rgba(92, 64, 28, 0.28))
+        drop-shadow(0 1px 1px rgba(92, 64, 28, 0.35));
+}
+
+.flora-seal svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.flora-word {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4.6%;
+    direction: ltr;
+    text-align: center;
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: clamp(0.68rem, 2.4vw, 0.92rem);
+    font-weight: 600;
+    letter-spacing: 0.42em;
+    color: #b7a48c;
+    padding-left: 0.42em;
+}

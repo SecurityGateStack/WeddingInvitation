@@ -1,12 +1,12 @@
 :root {
-    --ink: #2c211c;
-    --muted: #7b6c63;
-    --burgundy: #7c3142;
-    --gold: #a68456;
-    --gold-soft: rgba(166, 132, 86, 0.45);
+    --ink: #241c18;
+    --muted: #8d7d72;
+    --burgundy: #7a3044;
+    --gold: #b08a62;
+    --gold-soft: rgba(176, 138, 98, 0.38);
     --paper: #ffffff;
-    --paper-deep: #f7f4ef;
-    --night: #f3f0ea;
+    --paper-deep: #f8f4ef;
+    --night: #f3efe9;
 }
 
 *, *::before, *::after {
@@ -19,6 +19,8 @@ html, body {
     background: var(--night);
     color: var(--ink);
     font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 a, .btn-link {

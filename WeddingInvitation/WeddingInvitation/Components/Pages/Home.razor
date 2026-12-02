@@ -1,125 +1,232 @@
 ﻿@page "/"
 @rendermode InteractiveServer
+@implements IDisposable
 
 <PageTitle>دعوت‌نامه @InvitationContent.GroomName و @InvitationContent.BrideName</PageTitle>
 
-<div class="stage @(_opened ? "is-open" : "is-closed")">
+<div class="stage @(_opened ? "is-open" : "is-closed") @(_opening ? "is-opening" : null)">
     @if (!_opened)
     {
-        <section class="front">
-            <div class="face">
-                <span class="corner top-right" aria-hidden="true"></span>
-                <span class="corner top-left" aria-hidden="true"></span>
-                <span class="corner bottom-right" aria-hidden="true"></span>
-                <span class="corner bottom-left" aria-hidden="true"></span>
-
-                <p class="eyebrow">دعوت‌نامه عروسی</p>
-                <p class="front-names">
+        <div class="door-scene @(_opening ? "is-opening" : null)">
+            <div class="threshold" aria-hidden="true">
+                <p class="eyebrow">جشن ازدواج</p>
+                <p class="threshold-names">
                     <span>@InvitationContent.GroomName</span>
-                    <span class="front-join">و</span>
+                    <span class="amp">&</span>
                     <span>@InvitationContent.BrideName</span>
                 </p>
-                <p class="rule" aria-hidden="true"></p>
-
-                <button type="button" class="wax" data-open-card @onclick="OpenCard" aria-label="گشودن کارت عروسی">
-                    <span class="wax-face">
-                        <svg viewBox="0 0 64 40" aria-hidden="true">
-                            <circle cx="24" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
-                            <circle cx="40" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
-                        </svg>
-                        <span>بگشایید</span>
-                    </span>
-                </button>
-                <p class="hint">مُهر را لمس کنید</p>
             </div>
-        </section>
+            <div class="doors">
+                <div class="door door-left">
+                    <div class="door-clip">
+                        <div class="cover-panel">
+                            <FloraCover Suffix="l" />
+                        </div>
+                    </div>
+                    <span class="door-back" aria-hidden="true"></span>
+                </div>
+                <div class="door door-right">
+                    <div class="door-clip">
+                        <div class="cover-panel cover-panel-right">
+                            <FloraCover Suffix="r" />
+                        </div>
+                    </div>
+                    <span class="door-back" aria-hidden="true"></span>
+                </div>
+            </div>
+            <button type="button" class="door-hit" data-open-card @onclick="OpenCard" aria-label="گشودن کارت عروسی"></button>
+        </div>
     }
     else
     {
-    <article class="sheet">
-        <header class="cover">
-            <div class="petals" aria-hidden="true">
-                @foreach (var petal in Petals)
-                {
-                    <span class="petal" style="@petal"></span>
-                }
-            </div>
+        <article class="sheet">
+            <svg class="card-art" viewBox="0 0 400 700" aria-hidden="true">
+                <defs>
+                    <symbol id="rose" viewBox="0 0 64 64">
+                        <g fill="#f4efe8">
+                            <circle cx="32" cy="14" r="13" />
+                            <circle cx="49" cy="26" r="12" />
+                            <circle cx="46" cy="44" r="12" />
+                            <circle cx="30" cy="52" r="12" />
+                            <circle cx="15" cy="42" r="12" />
+                            <circle cx="14" cy="24" r="12" />
+                        </g>
+                        <g fill="#fbf8f4">
+                            <circle cx="32" cy="28" r="9" />
+                            <circle cx="41" cy="36" r="8" />
+                            <circle cx="26" cy="38" r="8" />
+                        </g>
+                        <circle cx="33" cy="33" r="5.5" fill="#fff" />
+                        <circle cx="33" cy="33" r="2.3" fill="#eadfD1" />
+                    </symbol>
+                    <symbol id="leaf" viewBox="0 0 44 18">
+                        <path fill="#f3eee6" d="M2 9C12 1 26 0 42 9 26 17 12 16 2 9Z" />
+                        <path d="M7 9C16 8 28 8 36 9" fill="none" stroke="#e4d5c4" stroke-width="0.7" />
+                    </symbol>
+                </defs>
+                <path class="paper" d="M32 690V248C32 108 102 26 200 26s168 82 168 222V690H32Z" />
+                <path class="arch" d="M46 678V256C46 122 110 42 200 42s154 80 154 214V678" />
+                <path class="arch arch-inner" d="M58 678V262C58 132 118 54 200 54s142 78 142 208V678" />
+                <path class="arch" d="M74 632H326" />
+                <path class="arch arch-inner" d="M86 646H314" />
+                <g class="relief">
+                    <g id="side">
+                        <path class="stem" d="M78 650C70 520 66 390 72 270c6-70 28-120 70-160" />
+                        @foreach (var rose in SideRoses)
+                        {
+                            <use href="#rose" x="@rose.X" y="@rose.Y" width="@rose.S" height="@rose.S" />
+                        }
+                        @foreach (var leaf in SideLeaves)
+                        {
+                            <g transform="translate(@leaf.X,@leaf.Y) rotate(@leaf.R)">
+                                <use href="#leaf" x="-18" y="-7" width="36" height="14" />
+                            </g>
+                        }
+                    </g>
+                    <use href="#side" transform="translate(400 0) scale(-1 1)" />
+                    @foreach (var rose in CrownRoses)
+                    {
+                        <use href="#rose" x="@rose.X" y="@rose.Y" width="@rose.S" height="@rose.S" />
+                    }
+                </g>
+            </svg>
 
-            <div class="frame">
-                <p class="eyebrow">دعوت‌نامه عروسی</p>
+            <div class="plaque" aria-live="polite">
+                <section class="panel face @(_step == 0 ? "is-on" : null)" aria-hidden="@(_step != 0 ? "true" : "false")">
+                    <figure class="portrait @(_photoMissing ? "is-empty" : null)">
+                        <img src="images/couple.jpg" alt="فرهاد و ایلین" @onerror="HidePhoto" />
+                    </figure>
+                    <p class="verse">@InvitationContent.GroomName و @InvitationContent.BrideName</p>
+                    <div class="date-row">
+                        <div class="date-col date-side"><span>@InvitationContent.CeremonyWeekday</span></div>
+                        <span class="date-rule"></span>
+                        <div class="date-col date-mid">
+                            <strong>@InvitationContent.CeremonyDay</strong>
+                            <span>@InvitationContent.CeremonyMonth</span>
+                        </div>
+                        <span class="date-rule"></span>
+                        <div class="date-col date-side"><span>@InvitationContent.CeremonyYear</span></div>
+                    </div>
+                    <p class="time">ساعت @InvitationContent.CeremonyTimeText</p>
+                    <p class="foot">@InvitationContent.VenueName</p>
+                </section>
 
-                <div class="seal" aria-hidden="true">
-                    <span>@InvitationContent.GroomInitial</span>
-                    <i></i>
-                    <span>@InvitationContent.BrideInitial</span>
+                <section class="panel @(_step == 1 ? "is-on" : null)" aria-hidden="@(_step != 1 ? "true" : "false")">
+                    <p class="kicker">دعوت</p>
+                    <p class="names">@InvitationContent.GroomName و @InvitationContent.BrideName</p>
+                    <p class="copy">@InvitationContent.OpeningLine</p>
+                </section>
+
+                <section class="panel @(_step == 2 ? "is-on" : null)" aria-hidden="@(_step != 2 ? "true" : "false")">
+                    <p class="kicker">مکان جشن</p>
+                    <p class="place">@InvitationContent.VenueName</p>
+                    <a class="map" href="@InvitationContent.MapUrl" target="_blank" rel="noopener noreferrer">نمایش روی نقشه</a>
+                </section>
+
+                <section class="panel @(_step == 3 ? "is-on" : null)" aria-hidden="@(_step != 3 ? "true" : "false")">
+                    <p class="kicker">تا جشن</p>
+                    <Countdown Target="InvitationContent.CeremonyAt" />
+                    <p class="copy">@InvitationContent.ClosingLine</p>
+                </section>
+
+                <div class="dots" aria-hidden="true">
+                    @for (var i = 0; i < StepCount; i++)
+                    {
+                        <span class="@(i == _step ? "is-on" : null)"></span>
+                    }
                 </div>
-
-                <h1>
-                    <span class="name">@InvitationContent.GroomName</span>
-                    <span class="join">و</span>
-                    <span class="name delay">@InvitationContent.BrideName</span>
-                </h1>
-
-                <p class="rule" aria-hidden="true"></p>
-                <p class="date">@InvitationContent.CeremonyDateText</p>
-                <p class="opening">@InvitationContent.OpeningLine</p>
             </div>
-
-            <a class="more" href="#details">
-                <span>جزئیات مراسم</span>
-            </a>
-        </header>
-
-        <section id="details" class="details">
-            <p class="kicker">تا روز جشن</p>
-            <h2>شمارش معکوس</h2>
-            <Countdown Target="InvitationContent.CeremonyAt" />
-
-            <div class="event">
-                <p class="kicker">مراسم</p>
-                <h2>جشن عروسی</h2>
-                <dl>
-                    <div>
-                        <dt>تاریخ</dt>
-                        <dd>@InvitationContent.CeremonyDateText</dd>
-                    </div>
-                    <div>
-                        <dt>ساعت</dt>
-                        <dd>@InvitationContent.CeremonyTimeText</dd>
-                    </div>
-                    <div>
-                        <dt>مکان</dt>
-                        <dd>
-                            <strong>@InvitationContent.VenueName</strong>
-                            @if (!string.IsNullOrWhiteSpace(InvitationContent.VenueAddress))
-                            {
-                                <span>@InvitationContent.VenueAddress</span>
-                            }
-                        </dd>
-                    </div>
-                </dl>
-                <a class="map" href="@InvitationContent.MapUrl" target="_blank" rel="noopener noreferrer">مسیریابی</a>
-            </div>
-
-            <p class="closing">@InvitationContent.ClosingLine</p>
-        </section>
-    </article>
+        </article>
     }
 </div>
 
 @code {
-    private bool _opened;
+    private const int StepCount = 4;
 
-    private void OpenCard() => _opened = true;
-
-    private static readonly string[] Petals =
+    private static readonly (int X, int Y, int S)[] SideRoses =
     [
-        "left:6%; animation-duration:15s; animation-delay:-3s;",
-        "left:18%; animation-duration:18s; animation-delay:-8s; width:8px; height:12px;",
-        "left:34%; animation-duration:13s; animation-delay:-1s;",
-        "left:52%; animation-duration:17s; animation-delay:-11s;",
-        "left:68%; animation-duration:14s; animation-delay:-6s; width:9px; height:13px;",
-        "left:82%; animation-duration:19s; animation-delay:-4s;",
-        "left:91%; animation-duration:16s; animation-delay:-9s;"
+        (58, 150, 34), (78, 176, 24), (48, 198, 40), (86, 228, 22),
+        (44, 246, 38), (76, 278, 26), (40, 312, 42), (78, 348, 24),
+        (42, 378, 36), (74, 412, 28), (38, 444, 44), (80, 482, 24),
+        (44, 512, 38), (76, 548, 26), (40, 578, 42), (72, 616, 30),
+        (48, 646, 34)
     ];
+
+    private static readonly (int X, int Y, int R)[] SideLeaves =
+    [
+        (96, 168, -40), (92, 214, 28), (100, 268, -18), (94, 330, 32),
+        (102, 392, -24), (96, 456, 20), (104, 520, -16), (98, 584, 26),
+        (90, 640, -12)
+    ];
+
+    private static readonly (int X, int Y, int S)[] CrownRoses =
+    [
+        (178, 6, 44), (146, 16, 30), (224, 16, 30), (118, 34, 28), (254, 34, 28)
+    ];
+
+    private bool _opening;
+    private bool _opened;
+    private bool _stageReady;
+    private int _step;
+    private bool _photoMissing;
+
+    private void HidePhoto()
+    {
+        _photoMissing = true;
+    }
+    private DotNetObjectReference<Home>? _self;
+
+    [Inject]
+    private IJSRuntime Js { get; set; } = default!;
+
+    private async Task OpenCard()
+    {
+        if (_opening || _opened)
+        {
+            return;
+        }
+
+        _opening = true;
+        await Task.Delay(1180);
+        _opened = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_opened || _stageReady)
+        {
+            return;
+        }
+
+        _stageReady = true;
+        _self = DotNetObjectReference.Create(this);
+        await Js.InvokeVoidAsync("weddingStage.attach", _self);
+    }
+
+    [JSInvokable]
+    public Task Move(int direction)
+    {
+        return InvokeAsync(() =>
+        {
+            var next = _step + Math.Sign(direction);
+            if (next >= 0 && next < StepCount)
+            {
+                _step = next;
+            }
+
+            StateHasChanged();
+        });
+    }
+
+    public void Dispose()
+    {
+        _self?.Dispose();
+        try
+        {
+            _ = Js.InvokeVoidAsync("weddingStage.detach");
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
 }
