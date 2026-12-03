@@ -2,18 +2,18 @@
 @rendermode InteractiveServer
 @implements IDisposable
 
-<PageTitle>دعوت‌نامه @InvitationContent.GroomName و @InvitationContent.BrideName</PageTitle>
+<PageTitle>دعوت‌نامه @InvitationContent.BrideName و @InvitationContent.GroomName</PageTitle>
 
 <div class="stage @(_opened ? "is-open" : "is-closed") @(_opening ? "is-opening" : null)">
     @if (!_opened)
     {
         <div class="door-scene @(_opening ? "is-opening" : null)">
             <div class="threshold" aria-hidden="true">
-                <p class="eyebrow">جشن ازدواج</p>
+                <p class="eyebrow">عقد ازدواج</p>
                 <p class="threshold-names">
-                    <span>@InvitationContent.GroomName</span>
-                    <span class="amp">&</span>
                     <span>@InvitationContent.BrideName</span>
+                    <span class="amp">&</span>
+                    <span>@InvitationContent.GroomName</span>
                 </p>
             </div>
             <div class="doors">
@@ -40,6 +40,7 @@
     else
     {
         <article class="sheet">
+            <!-- حاشیه گل‌های برجسته بدون برگ اضافه -->
             <svg class="card-art" viewBox="0 0 400 700" aria-hidden="true">
                 <defs>
                     <symbol id="rose" viewBox="0 0 64 64">
@@ -56,12 +57,8 @@
                             <circle cx="41" cy="36" r="8" />
                             <circle cx="26" cy="38" r="8" />
                         </g>
-                        <circle cx="33" cy="33" r="5.5" fill="#fff" />
-                        <circle cx="33" cy="33" r="2.3" fill="#eadfD1" />
-                    </symbol>
-                    <symbol id="leaf" viewBox="0 0 44 18">
-                        <path fill="#f3eee6" d="M2 9C12 1 26 0 42 9 26 17 12 16 2 9Z" />
-                        <path d="M7 9C16 8 28 8 36 9" fill="none" stroke="#e4d5c4" stroke-width="0.7" />
+                        <circle cx="33" cy="33" r="5.5" fill="#c4313e" />
+                        <circle cx="33" cy="33" r="2.3" fill="#8e1d2c" />
                     </symbol>
                 </defs>
                 <path class="paper" d="M32 690V248C32 108 102 26 200 26s168 82 168 222V690H32Z" />
@@ -76,12 +73,6 @@
                         {
                             <use href="#rose" x="@rose.X" y="@rose.Y" width="@rose.S" height="@rose.S" />
                         }
-                        @foreach (var leaf in SideLeaves)
-                        {
-                            <g transform="translate(@leaf.X,@leaf.Y) rotate(@leaf.R)">
-                                <use href="#leaf" x="-18" y="-7" width="36" height="14" />
-                            </g>
-                        }
                     </g>
                     <use href="#side" transform="translate(400 0) scale(-1 1)" />
                     @foreach (var rose in CrownRoses)
@@ -92,43 +83,156 @@
             </svg>
 
             <div class="plaque" aria-live="polite">
-                <section class="panel face @(_step == 0 ? "is-on" : null)" aria-hidden="@(_step != 0 ? "true" : "false")">
-                    <figure class="portrait @(_photoMissing ? "is-empty" : null)">
-                        <img src="images/couple.jpg" alt="فرهاد و ایلین" @onerror="HidePhoto" />
-                    </figure>
-                    <p class="verse">@InvitationContent.GroomName و @InvitationContent.BrideName</p>
-                    <div class="date-row">
-                        <div class="date-col date-side"><span>@InvitationContent.CeremonyWeekday</span></div>
-                        <span class="date-rule"></span>
-                        <div class="date-col date-mid">
-                            <strong>@InvitationContent.CeremonyDay</strong>
-                            <span>@InvitationContent.CeremonyMonth</span>
+                <!-- اسلاید ۱: عکس پرتره بزرگ محرابی با فریم لوکس و نام عروس و داماد -->
+                <section class="panel face panel-hero @(_step == 0 ? "is-on" : null)" aria-hidden="@(_step != 0 ? "true" : "false")">
+                    <div class="hero-content">
+                        <figure class="portrait @(_photoMissing ? "is-empty" : null)">
+                            <img src="Images/photo_2026-10-27_15-12-09.png" alt="@InvitationContent.BrideName و @InvitationContent.GroomName" @onerror="HidePhoto" />
+                        </figure>
+                        <h1 class="hero-names">@InvitationContent.BrideName و @InvitationContent.GroomName</h1>
+                        <div class="hero-subline" aria-hidden="true">
+                            <span class="gold-line"></span>
+                            <span class="gold-symbol">✦</span>
+                            <span class="gold-line"></span>
                         </div>
-                        <span class="date-rule"></span>
-                        <div class="date-col date-side"><span>@InvitationContent.CeremonyYear</span></div>
                     </div>
-                    <p class="time">ساعت @InvitationContent.CeremonyTimeText</p>
-                    <p class="foot">@InvitationContent.VenueName</p>
                 </section>
 
+                <!-- اسلاید ۲: دعوت -->
                 <section class="panel @(_step == 1 ? "is-on" : null)" aria-hidden="@(_step != 1 ? "true" : "false")">
-                    <p class="kicker">دعوت</p>
-                    <p class="names">@InvitationContent.GroomName و @InvitationContent.BrideName</p>
-                    <p class="copy">@InvitationContent.OpeningLine</p>
+                    <div class="panel-narrow-content">
+                        <p class="kicker">دعوت</p>
+                        <p class="names">@InvitationContent.BrideName و @InvitationContent.GroomName</p>
+                        <p class="copy">@InvitationContent.OpeningLine</p>
+                    </div>
                 </section>
 
-                <section class="panel @(_step == 2 ? "is-on" : null)" aria-hidden="@(_step != 2 ? "true" : "false")">
-                    <p class="kicker">مکان جشن</p>
-                    <p class="place">@InvitationContent.VenueName</p>
-                    <a class="map" href="@InvitationContent.MapUrl" target="_blank" rel="noopener noreferrer">نمایش روی نقشه</a>
+                <!-- اسلاید ۳: شعر وصال (حدیث عشق) -->
+                <section class="panel panel-poem @(_step == 2 ? "is-on" : null)" aria-hidden="@(_step != 2 ? "true" : "false")">
+                    <div class="poem-layout" dir="rtl">
+                        <p class="kicker poem-heading">حدیث عشق</p>
+                        <div class="poem-divider" aria-hidden="true">✦</div>
+                        <div class="wedding-poem">
+                            <div class="poem-couplet">
+                                <p>حدیث عشق به طومار در نمی‌گنجد</p>
+                                <p>بیان دوست به گفتار در نمی‌گنجد</p>
+                            </div>
+                            <div class="poem-couplet">
+                                <p>سماع انس که دیوانگان از آن مستند</p>
+                                <p>به سمع مردم هشیار در نمی‌گنجد</p>
+                            </div>
+                            <div class="poem-couplet">
+                                <p>چنان فراخ نشسته‌ست یار در دل تنگ</p>
+                                <p>که بیش زحمت اغیار در نمی‌گنجد</p>
+                            </div>
+                            <div class="poem-couplet">
+                                <p>تو را چنان که تویی من صفت ندانم کرد</p>
+                                <p>که عرض جامه به بازار در نمی‌گنجد</p>
+                            </div>
+                            <div class="poem-couplet">
+                                <p>دگر به صورت هیچ آفریده دل ندهم</p>
+                                <p>که با تو صورت دیوار در نمی‌گنجد</p>
+                            </div>
+                        </div>
+                    </div>
                 </section>
 
-                <section class="panel @(_step == 3 ? "is-on" : null)" aria-hidden="@(_step != 3 ? "true" : "false")">
-                    <p class="kicker">تا جشن</p>
-                    <Countdown Target="InvitationContent.CeremonyAt" />
-                    <p class="copy">@InvitationContent.ClosingLine</p>
+                <!-- اسلاید ۴: موعد و زمان عقد + شمارش معکوس -->
+                <section class="panel panel-datetime @(_step == 3 ? "is-on" : null)" aria-hidden="@(_step != 3 ? "true" : "false")">
+                    <div class="schedule-sheet" dir="rtl">
+                        <p class="kicker">موعد و زمان عقد</p>
+                        <div class="calendar-clean">
+                            <span class="cal-weekday">جمعه</span>
+                            <div class="cal-center">
+                                <strong class="cal-day">۲۷</strong>
+                                <span class="cal-month">آذر ماه</span>
+                            </div>
+                            <span class="cal-year">۱۴۰۵</span>
+                        </div>
+                        <div class="event-meta-line">
+                            <span>ساعت ۱۶:۰۰</span>
+                            <span class="meta-dot">✦</span>
+                            <span>تالار پذیرایی رامونا</span>
+                        </div>
+                        <div class="soft-separator"></div>
+                        <div class="countdown-wrap">
+                            <span class="countdown-title">تا لحظه پیوند</span>
+                            <Countdown Target="InvitationContent.CeremonyAt" />
+                        </div>
+                        <p class="closing-warm-note">حضور گرم شما روشنایی‌بخش این شب خاطره‌انگیز است</p>
+                    </div>
                 </section>
 
+                <!-- اسلاید ۵: مکان جشن و نقشه -->
+                <section class="panel panel-location @(_step == 4 ? "is-on" : null)" aria-hidden="@(_step != 4 ? "true" : "false")">
+                    <div class="location-box" dir="rtl">
+                        <div class="loc-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                                <circle cx="12" cy="9" r="2.5" />
+                            </svg>
+                        </div>
+                        <p class="kicker">محل برگزاری جشن</p>
+                        <div class="loc-divider" aria-hidden="true">✦</div>
+                        <h2 class="venue-title">تالار رامونا</h2>
+                        <p class="venue-address-text">
+                            تهران، ابتدای جاده لواسان،<br />
+                            مجتمع تشریفاتی رامونا
+                        </p>
+                        <a class="btn-map" href="@InvitationContent.MapUrl" target="_blank" rel="noopener noreferrer">
+                            <svg class="btn-map-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                <line x1="8" y1="2" x2="8" y2="18"></line>
+                                <line x1="16" y1="6" x2="16" y2="22"></line>
+                            </svg>
+                            <span>مسیریابی روی نقشه</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- اسلاید ۶: ثبت حضور یا عدم حضور (RSVP) -->
+                <section class="panel panel-rsvp @(_step == 5 ? "is-on" : null)" aria-hidden="@(_step != 5 ? "true" : "false")">
+                    <div class="rsvp-container" dir="rtl">
+                        <p class="kicker">پاسخ به دعوت</p>
+                        @if (!_rsvpSubmitted)
+                        {
+                            <p class="rsvp-desc">لطفاً حضور پرمهر خود را به ما اطلاع دهید:</p>
+                            <div class="rsvp-form">
+                                <div class="rsvp-input-wrap">
+                                    <input type="text" class="rsvp-input" placeholder="نام و نام خانوادگی..." @bind="_guestFullName" @bind:event="oninput" />
+                                </div>
+                                @if (!string.IsNullOrEmpty(_rsvpError))
+                                {
+                                    <span class="rsvp-error">@_rsvpError</span>
+                                }
+                                <div class="rsvp-actions">
+                                    <button type="button" class="rsvp-btn rsvp-accept" @onclick="() => SubmitRsvp(true)">با کمال میل حضور می‌یابم</button>
+                                    <button type="button" class="rsvp-btn rsvp-decline" @onclick="() => SubmitRsvp(false)">متأسفانه امکان حضور ندارم</button>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="rsvp-result-box">
+                                <span class="rsvp-icon">@(_isAttending == true ? "🌸" : "💌")</span>
+                                <p class="rsvp-result-title">سپاسگزاریم، @_guestFullName عزیز</p>
+                                <p class="rsvp-result-text">
+                                    @if (_isAttending == true)
+                                    {
+                                        <span>حضور گرم شما باعث شادی و افتخار ما خواهد بود. مشتاقانه منتظر دیدارتان هستیم.</span>
+                                    }
+                                    else
+                                    {
+                                        <span>جای شما در عقد ما خالی خواهد بود. از لطف و دعای خیرتان بی‌نهایت سپاسگزاریم.</span>
+                                    }
+                                </p>
+                                <button type="button" class="rsvp-edit-btn" @onclick="EditRsvp">ویرایش پاسخ</button>
+                            </div>
+                        }
+                    </div>
+                </section>
+
+                <!-- نشانگر صفحات (۶ نقطه) -->
                 <div class="dots" aria-hidden="true">
                     @for (var i = 0; i < StepCount; i++)
                     {
@@ -141,7 +245,7 @@
 </div>
 
 @code {
-    private const int StepCount = 4;
+    private const int StepCount = 6;
 
     private static readonly (int X, int Y, int S)[] SideRoses =
     [
@@ -150,13 +254,6 @@
         (42, 378, 36), (74, 412, 28), (38, 444, 44), (80, 482, 24),
         (44, 512, 38), (76, 548, 26), (40, 578, 42), (72, 616, 30),
         (48, 646, 34)
-    ];
-
-    private static readonly (int X, int Y, int R)[] SideLeaves =
-    [
-        (96, 168, -40), (92, 214, 28), (100, 268, -18), (94, 330, 32),
-        (102, 392, -24), (96, 456, 20), (104, 520, -16), (98, 584, 26),
-        (90, 640, -12)
     ];
 
     private static readonly (int X, int Y, int S)[] CrownRoses =
@@ -170,10 +267,34 @@
     private int _step;
     private bool _photoMissing;
 
+    private string _guestFullName = "";
+    private bool? _isAttending;
+    private bool _rsvpSubmitted;
+    private string? _rsvpError;
+
     private void HidePhoto()
     {
         _photoMissing = true;
     }
+
+    private void SubmitRsvp(bool attend)
+    {
+        if (string.IsNullOrWhiteSpace(_guestFullName))
+        {
+            _rsvpError = "لطفاً نام و نام خانوادگی خود را بنویسید.";
+            return;
+        }
+
+        _rsvpError = null;
+        _isAttending = attend;
+        _rsvpSubmitted = true;
+    }
+
+    private void EditRsvp()
+    {
+        _rsvpSubmitted = false;
+    }
+
     private DotNetObjectReference<Home>? _self;
 
     [Inject]
@@ -181,11 +302,7 @@
 
     private async Task OpenCard()
     {
-        if (_opening || _opened)
-        {
-            return;
-        }
-
+        if (_opening || _opened) return;
         _opening = true;
         await Task.Delay(1180);
         _opened = true;
@@ -193,11 +310,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!_opened || _stageReady)
-        {
-            return;
-        }
-
+        if (!_opened || _stageReady) return;
         _stageReady = true;
         _self = DotNetObjectReference.Create(this);
         await Js.InvokeVoidAsync("weddingStage.attach", _self);
@@ -213,7 +326,6 @@
             {
                 _step = next;
             }
-
             StateHasChanged();
         });
     }
@@ -225,8 +337,6 @@
         {
             _ = Js.InvokeVoidAsync("weddingStage.detach");
         }
-        catch (JSDisconnectedException)
-        {
-        }
+        catch (JSDisconnectedException) { }
     }
 }

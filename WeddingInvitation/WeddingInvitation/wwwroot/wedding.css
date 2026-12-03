@@ -1,0 +1,648 @@
+﻿/* ================= متغیرها ================= */
+:root {
+    --ink: #241c18;
+    --muted: #8d7d72;
+    --burgundy: #7a3044;
+    --gold: #b08a62;
+    --gold-soft: rgba(176, 138, 98, 0.38);
+    --paper: #ffffff;
+    --paper-deep: #f8f4ef;
+    --night: #f3efe9;
+}
+
+/* ================= پایه ================= */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--night);
+    color: var(--ink);
+    font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow: hidden;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ================= صحنه ================= */
+.stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 0%, #fbf7f0 0%, var(--night) 60%, #e9e0d3 100%);
+}
+
+/* ================= درها ================= */
+.door-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.threshold {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    text-align: center;
+    padding: 1rem;
+    z-index: 3;
+}
+
+.eyebrow {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.threshold-names {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    font-size: clamp(1.5rem, 6vw, 2.7rem);
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+    .threshold-names .amp {
+        color: var(--gold);
+        font-size: 0.6em;
+        font-weight: 400;
+    }
+
+.guest-to {
+    margin: 0.6rem 0 0;
+    font-size: clamp(0.85rem, 3.2vw, 1rem);
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.doors {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(92vw, calc(94vh * 4 / 7));
+    aspect-ratio: 4 / 7;
+    display: flex;
+    z-index: 2;
+    perspective: 1600px;
+    box-shadow: 0 24px 60px rgba(60, 40, 20, 0.18);
+}
+
+.door {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1.15s cubic-bezier(0.72, 0.02, 0.18, 1);
+}
+
+.door-left {
+    transform-origin: left center;
+}
+
+.door-right {
+    transform-origin: right center;
+}
+
+.stage.is-opening .door-left {
+    transform: rotateY(-115deg);
+}
+
+.stage.is-opening .door-right {
+    transform: rotateY(115deg);
+}
+
+.door-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.08);
+}
+
+.cover-panel {
+    width: 100%;
+    height: 100%;
+}
+
+    .cover-panel .flora-art {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+.door-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    background: linear-gradient(90deg, #efe6da, #e3d6c4);
+}
+
+.door-hit {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* ================= FloraCover ================= */
+.flora-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.flora-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.flora-seal {
+    position: absolute;
+    left: 50%;
+    bottom: 6.5%;
+    width: clamp(42px, 11%, 64px);
+    transform: translateX(-50%);
+    filter: drop-shadow(0 4px 8px rgba(90, 60, 20, 0.25));
+}
+
+    .flora-seal svg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+.flora-word {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.62rem;
+    letter-spacing: 0.55em;
+    color: var(--gold);
+    opacity: 0.8;
+}
+
+/* حالت‌های Half برای FloraCover */
+.flora-face.half-left .flora-seal {
+    left: auto;
+    right: 0;
+    transform: translateX(50%);
+}
+
+.flora-face.half-right .flora-seal {
+    left: 0;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.flora-face.half-left .flora-word,
+.flora-face.half-right .flora-word {
+    display: none;
+}
+
+/* ================= برگه کارت ================= */
+.sheet {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(92vw, calc(94vh * 4 / 7));
+    aspect-ratio: 4 / 7;
+    animation: sheet-in 0.8s 0.15s ease both;
+}
+
+@keyframes sheet-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.card-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+    .card-art .paper {
+        fill: var(--paper);
+        filter: drop-shadow(0 18px 40px rgba(60, 40, 20, 0.18));
+    }
+
+    .card-art .arch {
+        fill: none;
+        stroke: var(--gold-soft);
+        stroke-width: 1.2;
+    }
+
+    .card-art .arch-inner {
+        stroke: rgba(176, 138, 98, 0.22);
+    }
+
+    .card-art .stem {
+        fill: none;
+        stroke: #e9dfd0;
+        stroke-width: 1.6;
+    }
+
+/* ================= پلاک و پنل‌ها ================= */
+.plaque {
+    position: absolute;
+    inset: 9% 15% 7%;
+    display: grid;
+}
+
+.panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+}
+
+    .panel.is-on {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+.portrait {
+    margin: 0 0 0.4rem;
+    width: min(64%, 210px);
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--gold-soft);
+    background: var(--paper-deep);
+    display: grid;
+    place-items: center;
+}
+
+    .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .portrait.is-empty img {
+        display: none;
+    }
+
+    .portrait.is-empty::after {
+        content: "❦";
+        font-size: 2.2rem;
+        color: var(--gold);
+    }
+
+.verse {
+    margin: 0;
+    font-size: clamp(1.05rem, 4.5vw, 1.5rem);
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.date-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 14px);
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.date-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 2.2em;
+}
+
+.date-mid strong {
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+    color: var(--ink);
+    line-height: 1;
+}
+
+.date-rule {
+    width: 1px;
+    height: 2.2em;
+    background: var(--gold-soft);
+}
+
+.time {
+    margin: 0.2rem 0 0;
+    font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.foot {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.kicker {
+    margin: 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.names {
+    margin: 0.2rem 0;
+    font-size: clamp(1.2rem, 5vw, 1.7rem);
+    color: var(--burgundy);
+    font-weight: 600;
+}
+
+.copy {
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 30ch;
+}
+
+.place {
+    margin: 0.2rem 0 0;
+    font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+    color: var(--ink);
+}
+
+.map {
+    margin-top: 0.7rem;
+    display: inline-block;
+    padding: 0.5rem 1.3rem;
+    border-radius: 999px;
+    background: var(--burgundy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    box-shadow: 0 6px 18px rgba(122, 48, 68, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .map:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 22px rgba(122, 48, 68, 0.32);
+    }
+
+.dots {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    display: flex;
+    gap: 10px;
+}
+
+    .dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold-soft);
+        transition: all 0.3s;
+    }
+
+        .dots span.is-on {
+            background: var(--burgundy);
+            transform: scale(1.25);
+        }
+
+/* ================= شمارش معکوس ================= */
+.ticks {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 3vw, 16px);
+    margin-top: 0.6rem;
+}
+
+.tick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: clamp(52px, 16vw, 64px);
+    padding: 8px 4px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+    .tick strong {
+        font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+        color: var(--burgundy);
+    }
+
+    .tick span {
+        font-size: 0.68rem;
+        color: var(--muted);
+    }
+
+.arrived {
+    color: var(--burgundy);
+    font-weight: 600;
+    margin-top: 0.6rem;
+}
+
+/* ================= صفحه /message ================= */
+.desk {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 2.2rem 1.1rem 3rem;
+    overflow-y: auto;
+}
+
+.intro h1 {
+    color: var(--burgundy);
+    font-size: 1.6rem;
+    margin: 0 0 0.4rem;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.form {
+    display: grid;
+    gap: 1rem;
+    margin: 1.4rem 0;
+}
+
+    .form label {
+        display: grid;
+        gap: 0.35rem;
+        font-size: 0.85rem;
+        color: var(--ink);
+    }
+
+    .form input {
+        padding: 0.6rem 0.8rem;
+        border: 1px solid #d8c9b8;
+        border-radius: 10px;
+        font: inherit;
+        background: #fff;
+        direction: rtl;
+    }
+
+        .form input:focus {
+            outline: 2px solid var(--gold-soft);
+            border-color: var(--gold);
+        }
+
+    .form button {
+        padding: 0.7rem;
+        border: 0;
+        border-radius: 10px;
+        background: var(--burgundy);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+        .form button:hover {
+            background: #5f2636;
+        }
+
+.warn {
+    color: #a33;
+    background: #fbeaea;
+    border: 1px solid #ecc;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+}
+
+.result {
+    margin-top: 1.4rem;
+    background: #fff;
+    border: 1px solid #e6d9c8;
+    border-radius: 16px;
+    padding: 1rem 1.1rem;
+    box-shadow: 0 10px 30px rgba(80, 60, 40, 0.08);
+}
+
+.result-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+    .result-head h2 {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--ink);
+    }
+
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%; /* باعث می‌شود تمرکز کادر روی صورت عروس و داماد باشد */
+}
+
+.result .copy {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--burgundy);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .result .copy:hover {
+        background: var(--burgundy);
+        color: #fff;
+    }
+
+.result textarea {
+    width: 100%;
+    resize: vertical;
+    border: 1px dashed #d8c9b8;
+    border-radius: 10px;
+    padding: 0.7rem;
+    font: inherit;
+    line-height: 1.9;
+    color: var(--ink);
+    background: var(--paper-deep);
+    direction: rtl;
+}
+
+.link-line {
+    font-size: 0.8rem;
+    color: var(--muted);
+    word-break: break-all;
+    margin-top: 0.8rem;
+}
+
+    .link-line a {
+        color: var(--burgundy);
+        text-decoration: none;
+    }
+
+        .link-line a:hover {
+            text-decoration: underline;
+        }
+
+.preview {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background: var(--burgundy);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+}
+
+    .preview:hover {
+        transform: translateY(-1px);
+    }
+
+/* ================= کاهش انیمیشن ================= */
+@media (prefers-reduced-motion: reduce) {
+    .door,
+    .panel,
+    .sheet {
+        transition: none !important;
+        animation: none !important;
+    }
+}

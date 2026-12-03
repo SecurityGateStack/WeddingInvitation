@@ -1,14 +1,20 @@
+using System.Globalization;
+using System.Text;
+
 namespace WeddingInvitation.Components.Invitation;
 
 public static class PersianDigits
 {
-    public static string Format(int value, int minDigits = 1)
+    private static readonly char[] Digits = "۰۱۲۳۴۵۶۷۸۹".ToCharArray();
+
+    public static string Format(int value, int minWidth = 1)
     {
-        var text = Math.Abs(value).ToString().PadLeft(minDigits, '0');
-        return string.Create(text.Length, text, static (span, source) =>
+        var s = value.ToString(CultureInfo.InvariantCulture).PadLeft(minWidth, '0');
+        var sb = new StringBuilder(s.Length);
+        foreach (var c in s)
         {
-            for (var i = 0; i < source.Length; i++)
-                span[i] = (char)('۰' + (source[i] - '0'));
-        });
+            sb.Append(char.IsAsciiDigit(c) ? Digits[c - '0'] : c);
+        }
+        return sb.ToString();
     }
 }
