@@ -1,6 +1,9 @@
 ﻿@page "/"
 @rendermode InteractiveServer
 @implements IDisposable
+@using WeddingInvitation.Services
+@inject RsvpService RsvpService
+@inject IJSRuntime Js
 
 <PageTitle>دعوت‌نامه @InvitationContent.BrideName و @InvitationContent.GroomName</PageTitle>
 
@@ -83,7 +86,7 @@
             </svg>
 
             <div class="plaque" aria-live="polite">
-                <!-- اسلاید ۱: عکس پرتره بزرگ محرابی با فریم لوکس و نام عروس و داماد -->
+                <!-- اسلاید ۱: عکس پرتره محرابی و نام عروس و داماد -->
                 <section class="panel face panel-hero @(_step == 0 ? "is-on" : null)" aria-hidden="@(_step != 0 ? "true" : "false")">
                     <div class="hero-content">
                         <figure class="portrait @(_photoMissing ? "is-empty" : null)">
@@ -98,7 +101,7 @@
                     </div>
                 </section>
 
-                <!-- اسلاید ۲: دعوت -->
+                <!-- اسلاید ۲: متن دعوت -->
                 <section class="panel @(_step == 1 ? "is-on" : null)" aria-hidden="@(_step != 1 ? "true" : "false")">
                     <div class="panel-narrow-content">
                         <p class="kicker">دعوت</p>
@@ -107,36 +110,35 @@
                     </div>
                 </section>
 
-                <!-- اسلاید ۳: شعر وصال (حدیث عشق) -->
+                <!-- اسلاید ۳: شعر وصال (حدیث عشق - ۵ بیت کامل) -->
                 <section class="panel panel-poem @(_step == 2 ? "is-on" : null)" aria-hidden="@(_step != 2 ? "true" : "false")">
                     <div class="poem-layout" dir="rtl">
                         <p class="kicker poem-heading">حدیث عشق</p>
                         <div class="poem-divider" aria-hidden="true">✦</div>
                         <div class="wedding-poem">
                             <div class="poem-couplet">
-                                <p>حدیث عشق به طومار در نمی‌گنجد</p>
-                                <p>بیان دوست به گفتار در نمی‌گنجد</p>
+                                <p>حدیث عشق به طومار درنمی‌گنجد</p>
+                                <p>بیان دوست به گفتار درنمی‌گنجد</p>
                             </div>
                             <div class="poem-couplet">
                                 <p>سماع انس که دیوانگان از آن مستند</p>
-                                <p>به سمع مردم هشیار در نمی‌گنجد</p>
+                                <p>به سمع مردم هشیار درنمی‌گنجد</p>
                             </div>
                             <div class="poem-couplet">
                                 <p>چنان فراخ نشسته‌ست یار در دل تنگ</p>
-                                <p>که بیش زحمت اغیار در نمی‌گنجد</p>
+                                <p>که بیش زحمت اغیار درنمی‌گنجد</p>
                             </div>
                             <div class="poem-couplet">
                                 <p>تو را چنان که تویی من صفت ندانم کرد</p>
-                                <p>که عرض جامه به بازار در نمی‌گنجد</p>
+                                <p>که عرض جامه به بازار درنمی‌گنجد</p>
                             </div>
                             <div class="poem-couplet">
                                 <p>دگر به صورت هیچ آفریده دل ندهم</p>
-                                <p>که با تو صورت دیوار در نمی‌گنجد</p>
+                                <p>که با تو صورت دیوار درنمی‌گنجد</p>
                             </div>
                         </div>
                     </div>
                 </section>
-
                 <!-- اسلاید ۴: موعد و زمان عقد + شمارش معکوس -->
                 <section class="panel panel-datetime @(_step == 3 ? "is-on" : null)" aria-hidden="@(_step != 3 ? "true" : "false")">
                     <div class="schedule-sheet" dir="rtl">
@@ -151,8 +153,6 @@
                         </div>
                         <div class="event-meta-line">
                             <span>ساعت ۱۶:۰۰</span>
-                            <span class="meta-dot">✦</span>
-                            <span>تالار پذیرایی رامونا</span>
                         </div>
                         <div class="soft-separator"></div>
                         <div class="countdown-wrap">
@@ -167,20 +167,29 @@
                 <section class="panel panel-location @(_step == 4 ? "is-on" : null)" aria-hidden="@(_step != 4 ? "true" : "false")">
                     <div class="location-box" dir="rtl">
                         <div class="loc-badge" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
                                 <circle cx="12" cy="9" r="2.5" />
                             </svg>
                         </div>
+
                         <p class="kicker">محل برگزاری جشن</p>
                         <div class="loc-divider" aria-hidden="true">✦</div>
+
                         <h2 class="venue-title">تالار رامونا</h2>
+
                         <p class="venue-address-text">
-                            تهران، ابتدای جاده لواسان،<br />
-                            مجتمع تشریفاتی رامونا
+                            تبریز، خاوران<br />
+                            پایین‌تر از مرکز همایش‌های بین‌المللی<br />
+                            خیابان معرفت جنوبی، کوچه دوم غربی
                         </p>
-                        <a class="btn-map" href="@InvitationContent.MapUrl" target="_blank" rel="noopener noreferrer">
-                            <svg class="btn-map-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                        <a class="btn-map"
+                           href="@InvitationContent.MapUrl"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           @onclick:stopPropagation="true">
+                            <svg class="btn-map-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
                                 <line x1="8" y1="2" x2="8" y2="18"></line>
                                 <line x1="16" y1="6" x2="16" y2="22"></line>
@@ -197,7 +206,7 @@
                         @if (!_rsvpSubmitted)
                         {
                             <p class="rsvp-desc">لطفاً حضور پرمهر خود را به ما اطلاع دهید:</p>
-                            <div class="rsvp-form">
+                            <div class="rsvp-form" @onclick:stopPropagation="true">
                                 <div class="rsvp-input-wrap">
                                     <input type="text" class="rsvp-input" placeholder="نام و نام خانوادگی..." @bind="_guestFullName" @bind:event="oninput" />
                                 </div>
@@ -213,7 +222,7 @@
                         }
                         else
                         {
-                            <div class="rsvp-result-box">
+                            <div class="rsvp-result-box" @onclick:stopPropagation="true">
                                 <span class="rsvp-icon">@(_isAttending == true ? "🌸" : "💌")</span>
                                 <p class="rsvp-result-title">سپاسگزاریم، @_guestFullName عزیز</p>
                                 <p class="rsvp-result-text">
@@ -266,7 +275,6 @@
     private bool _stageReady;
     private int _step;
     private bool _photoMissing;
-
     private string _guestFullName = "";
     private bool? _isAttending;
     private bool _rsvpSubmitted;
@@ -277,7 +285,7 @@
         _photoMissing = true;
     }
 
-    private void SubmitRsvp(bool attend)
+    private async Task SubmitRsvp(bool attend)
     {
         if (string.IsNullOrWhiteSpace(_guestFullName))
         {
@@ -287,6 +295,7 @@
 
         _rsvpError = null;
         _isAttending = attend;
+        await RsvpService.SaveResponseAsync(_guestFullName, attend);
         _rsvpSubmitted = true;
     }
 
@@ -296,9 +305,6 @@
     }
 
     private DotNetObjectReference<Home>? _self;
-
-    [Inject]
-    private IJSRuntime Js { get; set; } = default!;
 
     private async Task OpenCard()
     {

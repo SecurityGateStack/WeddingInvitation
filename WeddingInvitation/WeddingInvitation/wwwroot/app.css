@@ -1,4 +1,7 @@
 
+/* ==========================================================================
+   فراخوانی فونت‌های خوشنویسی و استاندارد فارسی
+   ========================================================================== */
 @import url('https://cdn.jsdelivr.net/gh/rastikerdar/iran-nastaliq-font@v1.0.0/dist/IranNastaliq.css');
 @import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap');
 
@@ -22,6 +25,8 @@
 html, body {
     margin: 0;
     padding: 0;
+    width: 100%;
+    height: 100%;
     min-height: 100%;
     background: var(--night);
     color: var(--ink);
@@ -34,57 +39,70 @@ html, body {
 }
 
 /* ==========================================================================
-   صحنه اصلی (Stage) و درهای ورودی
+   صحنه اصلی (Stage)
    ========================================================================== */
 .stage {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100vh;
     overflow: hidden;
     background: radial-gradient(120% 90% at 50% 0%, #fbf7f0 0%, var(--night) 60%, #e9e0d3 100%);
+    direction: ltr;
 }
 
 .door-scene {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
 }
 
+/* کارت آستانه ورودی (متن زیر درها) */
 .threshold {
     position: absolute;
     inset: 0;
+    margin: auto;
+    width: min(92vw, calc(94vh * 4 / 7));
+    aspect-ratio: 4 / 7;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.45rem;
+    gap: 0.55rem;
     text-align: center;
-    padding: 1rem;
-    z-index: 3;
+    padding: 1.5rem;
+    z-index: 1;
+    direction: rtl;
 }
 
 .eyebrow {
     margin: 0;
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
     color: var(--gold);
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .threshold-names {
     margin: 0;
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    justify-content: center;
     gap: 0.55rem;
-    font-size: clamp(1.6rem, 6.5vw, 2.8rem);
+    font-size: clamp(1.8rem, 7vw, 2.7rem);
     color: var(--burgundy);
     font-weight: 700;
+    direction: rtl;
 }
 
     .threshold-names .amp {
         color: var(--gold);
-        font-size: 0.6em;
+        font-size: 0.65em;
         font-weight: 400;
     }
 
+/* لنگه‌های در ورودی */
 .doors {
     position: absolute;
     inset: 0;
@@ -92,6 +110,7 @@ html, body {
     width: min(92vw, calc(94vh * 4 / 7));
     aspect-ratio: 4 / 7;
     display: flex;
+    direction: ltr !important;
     z-index: 2;
     perspective: 1600px;
     box-shadow: 0 24px 60px rgba(60, 40, 20, 0.18);
@@ -106,11 +125,11 @@ html, body {
 }
 
 .door-left {
-    transform-origin: left center;
+    transform-origin: left center !important;
 }
 
 .door-right {
-    transform-origin: right center;
+    transform-origin: right center !important;
 }
 
 .stage.is-opening .door-left {
@@ -151,7 +170,7 @@ html, body {
 }
 
 /* ==========================================================================
-   طرح برگه‌های باز شده کارت (Sheet) و فریم طاقی SVG
+   طرح برگه‌های باز شده کارت (Sheet)
    ========================================================================== */
 .sheet {
     position: absolute;
@@ -160,6 +179,7 @@ html, body {
     width: min(92vw, calc(94vh * 4 / 7));
     aspect-ratio: 4 / 7;
     animation: sheet-in 0.8s 0.15s ease both;
+    direction: rtl;
 }
 
 @keyframes sheet-in {
@@ -207,7 +227,7 @@ html, body {
    ========================================================================== */
 .plaque {
     position: absolute;
-    inset: 8% 8% 6%;
+    inset: 6% 8% 5%;
     display: grid;
 }
 
@@ -233,35 +253,37 @@ html, body {
 
 .panel-narrow-content {
     box-sizing: border-box;
-    width: min(206px, calc(100% - 34px));
+    width: min(184px, 62%);
+    max-width: 100%;
     margin-inline: auto;
     text-align: center;
 }
 
 .kicker {
-    margin: 0 0 8px;
-    font-size: 0.76rem;
-    letter-spacing: 0.25em;
+    margin: 0 0 6px;
+    font-size: 0.74rem;
+    letter-spacing: 0.22em;
     color: var(--gold);
     font-weight: 600;
 }
 
 .names {
-    margin: 0.25rem 0;
-    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+    margin: 0.2rem 0;
+    font-size: clamp(1.25rem, 5vw, 1.7rem);
     color: var(--burgundy);
     font-weight: 700;
 }
 
 .copy {
-    margin: 0.35rem 0 0;
-    font-size: 0.88rem;
-    line-height: 1.85;
+    margin: 0.3rem 0 0;
+    font-size: 0.84rem;
+    line-height: 1.8;
     color: var(--muted);
 }
 
 /* ==========================================================================
-   اسلاید ۱: عکس پرتره بزرگ محرابی + نام خوشنویسی لوکس و تمیز
+   اسلاید ۱: عکس پرتره محرابی + نام خوشنویسی «آیلین و فرهاد»
+   اندازه عکس بر اساس عرض پلاک محاسبه می‌شود (بدون ارتفاع ثابت)
    ========================================================================== */
 .panel.panel-hero {
     display: flex;
@@ -281,27 +303,27 @@ html, body {
         z-index: 2;
     }
 
-    /* قاب عکس پرتره: بدون تغییر سایز، با فریم طلاکوب بسیار ظریف و عمیق */
     .panel.panel-hero .portrait {
         position: relative;
-        width: 209px;
+        display: block;
+        width: min(230px, 70%);
+        height: 500px;
         aspect-ratio: 1 / 1.32;
-        border-radius: 110px 110px 24px 24px;
+        margin: 0 auto 10px;
+        flex-shrink: 0;
+        border-radius: 120px 120px 24px 24px;
         overflow: hidden;
         background: var(--paper-deep);
-        border: 1.8px solid #d8c6b2;
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 10px 28px rgba(65, 45, 25, 0.14);
-        margin: 0 0 6px;
-        transition: transform 0.4s ease, box-shadow 0.4s ease;
-        height: 500px;
+        border: 1.6px solid #d8c6b2;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 10px 26px rgba(65, 45, 25, 0.14);
     }
 
         .panel.panel-hero .portrait img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center 20%;
-            display: block;
             filter: contrast(1.03) brightness(0.99);
         }
 
@@ -311,7 +333,7 @@ html, body {
 
         .panel.panel-hero .portrait.is-empty::after {
             content: "❦";
-            font-size: 2.4rem;
+            font-size: 2.2rem;
             color: var(--gold);
             display: grid;
             place-items: center;
@@ -321,68 +343,72 @@ html, body {
         .panel.panel-hero .portrait::after {
             content: "";
             position: absolute;
-            inset: 3.5px;
+            inset: 3px;
             border: 1px solid rgba(255, 255, 255, 0.7);
-            border-radius: 106px 106px 20px 20px;
+            border-radius: 117px 117px 21px 21px;
             pointer-events: none;
         }
 
-    /* تایپوگرافی خوشنویسی نستعلیق مشکی فاخر */
     .panel.panel-hero .hero-names {
-        margin: 6px 0 0;
+        margin: 2px 0 0;
         font-family: 'IranNastaliq', 'Noto Nastaliq Urdu', 'Nastaliq', serif;
-        font-size: clamp(2.35rem, 8.8vw, 2.9rem);
+        font-size: clamp(2rem, 7vw, 2.5rem);
         font-weight: normal;
-        line-height: 2.1;
+        line-height: 1.85;
         color: #0d0b0a;
         text-align: center;
         white-space: nowrap;
         letter-spacing: 0;
         direction: rtl;
-        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 10px rgba(0, 0, 0, 0.14);
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
-/* خط دیوایدر ظریف و مینیمال زیر نام‌ها */
 .hero-subline {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    margin-top: -4px;
+    gap: 6px;
+    margin-top: -3px;
     opacity: 0.9;
 }
 
     .hero-subline .gold-line {
-        width: 26px;
+        width: 22px;
         height: 1px;
         background: linear-gradient(90deg, transparent, #b08a62, transparent);
     }
 
     .hero-subline .gold-symbol {
-        font-size: 0.6rem;
+        font-size: 0.55rem;
         color: var(--burgundy);
         text-shadow: 0 0 3px rgba(176, 138, 98, 0.4);
     }
 
 /* ==========================================================================
-   اسلاید ۳: شعر وصال (حدیث عشق)
+   اسلاید ۳: حدیث عشق (بدون اسکرول و تک‌خطی)
    ========================================================================== */
 .panel-poem .poem-layout {
     box-sizing: border-box;
-    width: min(100%, 260px);
-    max-height: min(62dvh, 420px);
+    width: min(188px, 64%);
     margin-inline: auto;
-    padding: 0.4rem 0.6rem 0.6rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    padding: 0;
+    overflow: hidden !important;
     text-align: center;
-    background: radial-gradient(ellipse at center, rgba(255, 253, 249, 0.88) 0%, rgba(255, 253, 249, 0.4) 60%, transparent 92%);
+    background: transparent;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
 }
+
+    .panel-poem .poem-layout::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
 
 .panel-poem .poem-heading {
     margin: 0;
     color: var(--burgundy);
-    font-size: 1.15rem;
+    font-size: 0.95rem;
     font-weight: 700;
 }
 
@@ -390,53 +416,63 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    margin: 0.2rem 0 0.6rem;
+    gap: 0.4rem;
+    margin: 0.15rem 0 0.45rem;
     color: #b99a76;
-    font-size: 0.65rem;
+    font-size: 0.55rem;
 }
 
     .panel-poem .poem-divider::before,
     .panel-poem .poem-divider::after {
         content: "";
-        width: 24px;
+        width: 18px;
         height: 1px;
         background: #d8c6ae;
     }
 
 .panel-poem .wedding-poem {
-    display: grid;
-    gap: 0.42rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
     width: 100%;
 }
 
-.panel-poem .poem-couplet p {
-    margin: 0;
-    color: #493a33;
-    font-size: clamp(0.77rem, 3.1vw, 0.86rem);
-    font-weight: 500;
-    line-height: 1.8;
+.panel-poem .poem-couplet {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
 }
 
-    .panel-poem .poem-couplet p + p {
-        color: #72584d;
+    .panel-poem .poem-couplet p {
+        margin: 0;
+        color: #493a33;
+        font-size: clamp(0.61rem, 2.35vw, 0.69rem);
+        font-weight: 500;
+        line-height: 1.48;
+        white-space: nowrap;
+        letter-spacing: -0.01em;
     }
 
-.panel-poem .poem-couplet + .poem-couplet::before {
-    content: "";
-    display: block;
-    width: 28px;
-    height: 1px;
-    margin: 0 auto 0.45rem;
-    background: #ddcdb9;
-}
+        .panel-poem .poem-couplet p + p {
+            color: #6e554b;
+        }
+
+    .panel-poem .poem-couplet + .poem-couplet::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 1px;
+        margin: 0.18rem auto 0.25rem;
+        background: #dfd0be;
+        opacity: 0.75;
+    }
 
 /* ==========================================================================
    اسلاید ۴: موعد و زمان جشن + شمارش معکوس
    ========================================================================== */
 .panel.panel-datetime .schedule-sheet {
     box-sizing: border-box;
-    width: min(206px, calc(100% - 34px));
+    width: min(184px, 62%);
     max-width: 100%;
     margin-inline: auto;
     display: flex;
@@ -449,14 +485,14 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
-    padding: 3px 0 5px;
+    padding: 2px 0 4px;
 }
 
     .calendar-clean .cal-weekday,
     .calendar-clean .cal-year {
-        font-size: 0.82rem;
+        font-size: 0.78rem;
         color: #6a574d;
         font-weight: 500;
     }
@@ -465,20 +501,20 @@ html, body {
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 0 9px;
+        padding: 0 8px;
         border-left: 1px solid #dfd1c0;
         border-right: 1px solid #dfd1c0;
     }
 
     .calendar-clean .cal-day {
-        font-size: 1.55rem;
+        font-size: 1.45rem;
         line-height: 1;
         color: var(--burgundy);
         font-weight: 700;
     }
 
     .calendar-clean .cal-month {
-        font-size: 0.72rem;
+        font-size: 0.68rem;
         color: #8a7364;
         margin-top: 2px;
     }
@@ -487,23 +523,18 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    margin-top: 4px;
-    font-size: 0.75rem;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 0.74rem;
     font-weight: 500;
     color: #4f4038;
 }
 
-    .event-meta-line .meta-dot {
-        color: #bfa182;
-        font-size: 0.55rem;
-    }
-
 .soft-separator {
-    width: 48px;
+    width: 42px;
     height: 1px;
     background: linear-gradient(90deg, transparent, #dfd0be, transparent);
-    margin: 10px auto 8px;
+    margin: 8px auto 6px;
 }
 
 .countdown-wrap {
@@ -515,12 +546,11 @@ html, body {
 
     .countdown-wrap .countdown-title {
         display: block;
-        margin-bottom: 6px;
-        font-size: 0.68rem;
+        margin-bottom: 5px;
+        font-size: 0.66rem;
         color: #8a7364;
     }
 
-/* اجزای شمارنده معکوس */
 .wedding-countdown {
     box-sizing: border-box;
     width: 100%;
@@ -528,79 +558,78 @@ html, body {
 
 .wedding-countdown__grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
     width: 100%;
 }
 
 .wedding-countdown__tile {
     box-sizing: border-box;
-    min-height: 58px;
-    padding: 6px 2px 5px;
+    min-height: 48px;
+    padding: 4px 1px 3px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     border: 1px solid #e7dcce;
-    border-radius: 10px;
+    border-radius: 8px;
     background: linear-gradient(165deg, #ffffff 0%, #fbf8f3 100%);
-    box-shadow: 0 3px 8px rgba(90, 65, 45, 0.05);
+    box-shadow: 0 2px 6px rgba(90, 65, 45, 0.04);
 }
 
 .wedding-countdown__number {
     display: block;
     color: var(--burgundy);
-    font-size: 1.12rem;
+    font-size: 0.98rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.15;
 }
 
 .wedding-countdown__label {
     display: block;
-    margin-top: 2px;
+    margin-top: 1px;
     color: #7a6a5f;
-    font-size: 0.58rem;
+    font-size: 0.52rem;
 }
 
 .closing-warm-note {
-    margin: 9px 0 0;
-    font-size: 0.72rem;
+    margin: 8px 0 0;
+    font-size: 0.68rem;
     color: #736257;
-    line-height: 1.55;
+    line-height: 1.5;
 }
 
 /* ==========================================================================
-   اسلاید ۵: مکان جشن و دکمه مسیریابی کرمی مخملی
+   اسلاید ۵: مکان جشن
    ========================================================================== */
 .panel.panel-location .location-box {
     box-sizing: border-box;
-    width: min(206px, calc(100% - 34px));
+    width: min(188px, 64%);
     max-width: 100%;
     margin-inline: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding: 10px 4px;
-    background: radial-gradient(ellipse at center, rgba(255, 253, 249, 0.92) 0%, rgba(255, 253, 249, 0.4) 65%, transparent 100%);
+    padding: 2px 0 0;
 }
 
 .location-box .loc-badge {
-    width: 36px;
-    height: 36px;
+    width: 31px;
+    height: 31px;
     border-radius: 50%;
-    background: linear-gradient(145deg, #ffffff, #f7eee2);
-    border: 1px solid #e2d2c1;
+    background: linear-gradient(145deg, #ffffff, #f7f1e8);
+    border: 1px solid #e4d7c8;
     display: grid;
     place-items: center;
     color: var(--burgundy);
-    box-shadow: 0 4px 10px rgba(90, 60, 40, 0.08);
-    margin-bottom: 6px;
+    box-shadow: 0 3px 9px rgba(90, 60, 40, 0.08);
+    margin-bottom: 5px;
 }
 
 .location-box .kicker {
     margin: 0;
-    font-size: 0.74rem;
+    font-size: 0.7rem;
     letter-spacing: 0.18em;
     color: var(--gold);
     font-weight: 600;
@@ -610,74 +639,98 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    margin: 0.2rem 0 0.4rem;
+    gap: 0.42rem;
+    margin: 0.18rem 0 0.42rem;
     color: #b99a76;
-    font-size: 0.6rem;
+    font-size: 0.54rem;
 }
 
     .location-box .loc-divider::before,
     .location-box .loc-divider::after {
         content: "";
-        width: 22px;
+        width: 18px;
         height: 1px;
         background: #dfd0be;
     }
 
-/* نام تالار با نستعلیق مشکی اصیل */
 .location-box .venue-title {
     margin: 0;
     font-family: 'IranNastaliq', 'Noto Nastaliq Urdu', 'Nastaliq', serif;
-    font-size: clamp(2rem, 7.5vw, 2.4rem);
+    font-size: clamp(2.02rem, 7vw, 2.38rem);
     font-weight: normal;
-    line-height: 1.9;
-    color: #0e0c0b;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(0, 0, 0, 0.1);
+    line-height: 1.72;
+    color: #0f0d0c;
+    white-space: nowrap;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.96);
 }
+
+.location-box .venue-address-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    margin: 0.1rem 0 0.85rem;
+}
+
+    .location-box .venue-address-lines span {
+        display: block;
+        color: #5d5047;
+        font-size: 0.72rem;
+        font-weight: 500;
+        line-height: 1.7;
+        white-space: nowrap;
+    }
+
+        .location-box .venue-address-lines span:first-child {
+            color: var(--burgundy);
+            font-weight: 600;
+        }
 
 .location-box .venue-address-text {
-    margin: 0 0 14px;
-    font-size: 0.76rem;
-    line-height: 1.65;
-    color: #6a584d;
+    width: 100%;
+    margin: 0.08rem 0 0.82rem;
+    color: #5d5047;
+    font-size: 0.735rem;
+    font-weight: 500;
+    line-height: 1.95;
+    text-wrap: balance;
 }
 
-/* دکمه کرمی مخملی مسیریابی (بدون خط‌خوردگی لینک) */
 .location-box .btn-map,
 .panel.panel-location a.btn-map {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 8px 16px !important;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 15px !important;
     border-radius: 999px !important;
-    background: linear-gradient(180deg, #fdfbf7 0%, #f4eee5 100%) !important;
+    background: linear-gradient(180deg, #fdfbf7 0%, #f3ede4 100%) !important;
     color: var(--burgundy) !important;
-    border: 1px solid #dfd1bf !important;
+    border: 1px solid #dfd2c2 !important;
     text-decoration: none !important;
-    font-size: 0.8rem !important;
-    font-weight: 600 !important;
-    box-shadow: 0 3px 10px rgba(110, 85, 60, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
-    transition: all 0.25s ease !important;
-    cursor: pointer;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(110, 85, 60, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
 
     .location-box .btn-map:hover,
     .panel.panel-location a.btn-map:hover {
         background: #ffffff !important;
-        border-color: var(--gold) !important;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(110, 85, 60, 0.16) !important;
+        border-color: #cdb79f !important;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(110, 85, 60, 0.14) !important;
         color: var(--burgundy-dark) !important;
         text-decoration: none !important;
     }
 
-    .location-box .btn-map:active {
-        transform: translateY(0);
-    }
-
 .location-box .btn-map-icon {
-    stroke: var(--burgundy);
+    flex: 0 0 auto;
+    stroke: currentColor;
 }
 
 /* ==========================================================================
@@ -685,7 +738,7 @@ html, body {
    ========================================================================== */
 .panel.panel-rsvp .rsvp-container {
     box-sizing: border-box;
-    width: min(205px, calc(100% - 36px));
+    width: min(184px, 62%);
     max-width: 100%;
     margin-inline: auto;
     display: flex;
@@ -695,17 +748,17 @@ html, body {
 }
 
 .panel.panel-rsvp .rsvp-desc {
-    margin: 0 0 9px;
+    margin: 0 0 8px;
     color: #706158;
-    font-size: 0.76rem;
-    line-height: 1.6;
+    font-size: 0.74rem;
+    line-height: 1.55;
 }
 
 .panel.panel-rsvp .rsvp-form {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
     align-items: center;
 }
 
@@ -716,12 +769,12 @@ html, body {
 .panel.panel-rsvp .rsvp-input {
     box-sizing: border-box;
     width: 100%;
-    padding: 8px 12px;
-    border-radius: 12px;
+    padding: 7px 10px;
+    border-radius: 10px;
     border: 1px solid #dcd1c2;
     background: linear-gradient(180deg, #ffffff 0%, #faf6f0 100%);
     color: #493a33;
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-family: inherit;
     text-align: center;
     outline: none;
@@ -732,20 +785,21 @@ html, body {
     .panel.panel-rsvp .rsvp-input:focus {
         border-color: #bfa182;
         background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(191, 161, 130, 0.2);
+        box-shadow: 0 0 0 2px rgba(191, 161, 130, 0.2);
     }
 
 .panel.panel-rsvp .rsvp-error {
     display: block;
     color: #c4313e;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
+    margin-top: 2px;
 }
 
 .panel.panel-rsvp .rsvp-actions {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
 }
 
 .panel.panel-rsvp .rsvp-btn {
@@ -758,27 +812,27 @@ html, body {
 }
 
     .panel.panel-rsvp .rsvp-btn.rsvp-accept {
-        padding: 8px 12px;
+        padding: 7px 10px;
         background: linear-gradient(180deg, #fdfbf7 0%, #f4eee5 100%);
         color: var(--burgundy);
         border: 1px solid #dfd1bf;
-        font-size: 0.78rem;
+        font-size: 0.74rem;
         font-weight: 600;
-        box-shadow: 0 3px 8px rgba(90, 60, 40, 0.08);
+        box-shadow: 0 2px 6px rgba(90, 60, 40, 0.06);
     }
 
         .panel.panel-rsvp .rsvp-btn.rsvp-accept:hover {
             background: #ffffff;
             transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(90, 60, 40, 0.12);
+            box-shadow: 0 4px 10px rgba(90, 60, 40, 0.1);
         }
 
     .panel.panel-rsvp .rsvp-btn.rsvp-decline {
         background: transparent;
         color: #8c7b70;
         border: 1px solid transparent;
-        font-size: 0.72rem;
-        padding: 3px 6px;
+        font-size: 0.68rem;
+        padding: 2px 4px;
     }
 
         .panel.panel-rsvp .rsvp-btn.rsvp-decline:hover {
@@ -789,48 +843,48 @@ html, body {
 .panel.panel-rsvp .rsvp-result-box {
     box-sizing: border-box;
     width: 100%;
-    padding: 12px 10px;
-    border-radius: 14px;
+    padding: 10px 8px;
+    border-radius: 12px;
     background: linear-gradient(160deg, #fffdfa 0%, #f8f2eb 100%);
     border: 1px solid #e5d8c8;
-    box-shadow: 0 4px 12px rgba(89, 64, 46, 0.06);
+    box-shadow: 0 3px 10px rgba(89, 64, 46, 0.05);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
 }
 
 .panel.panel-rsvp .rsvp-icon {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
 }
 
 .panel.panel-rsvp .rsvp-result-title {
     margin: 0;
     color: var(--burgundy);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
 }
 
 .panel.panel-rsvp .rsvp-result-text {
     margin: 0;
     color: #5c4e46;
-    font-size: 0.74rem;
-    line-height: 1.6;
+    font-size: 0.72rem;
+    line-height: 1.55;
 }
 
 .panel.panel-rsvp .rsvp-edit-btn {
-    margin-top: 4px;
+    margin-top: 3px;
     background: none;
     border: none;
     color: #9f8266;
     font-family: inherit;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     text-decoration: underline;
     cursor: pointer;
 }
 
 /* ==========================================================================
-   نقاط ناوبری صفحات (Dots مدرن و متحرک)
+   نقاط ناوبری صفحات (Dots)
    ========================================================================== */
 .dots {
     grid-area: 1 / 1;
@@ -838,8 +892,8 @@ html, body {
     justify-self: center;
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 2px;
+    gap: 5px;
+    margin-bottom: 6px;
 }
 
     .dots span {
@@ -851,14 +905,14 @@ html, body {
     }
 
         .dots span.is-on {
-            width: 16px;
+            width: 14px;
             border-radius: 99px;
             background: linear-gradient(90deg, var(--burgundy), #9e2a3b);
             box-shadow: 0 1px 4px rgba(120, 43, 57, 0.35);
         }
 
 /* ==========================================================================
-   کاهش انیمیشن برای کاربرانی که تنظیمات Accessibility دارند
+   کاهش انیمیشن برای کاربران Accessibility
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
     .door, .panel, .sheet, .dots span {
@@ -866,3 +920,4 @@ html, body {
         animation: none !important;
     }
 }
+

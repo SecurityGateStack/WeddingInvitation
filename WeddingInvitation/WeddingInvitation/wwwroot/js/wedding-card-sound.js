@@ -1,6 +1,6 @@
 (() => {
     const base = document.querySelector("base")?.href ?? `${location.origin}/`;
-    const music = new Audio(new URL("audio/bas-na-deyim.mp3", base).href);
+    const music=new Audio( new URL("audio/mohammad_noori_aroosi 128.mp3", base).href);
     music.preload = "auto";
     music.loop = true;
     music.volume = 0.85;

@@ -1,0 +1,365 @@
+﻿@page "/guests"
+@rendermode InteractiveServer
+@using WeddingInvitation.Services
+@inject RsvpService RsvpService
+@inject IJSRuntime Js
+
+<PageTitle>لیست مهمانان | آیلین و فرهاد</PageTitle>
+
+<div class="guests-scroll-viewport" dir="rtl">
+    <div class="guests-container">
+        <header class="guests-header">
+            <h1>مدیریت و لیست حضور مهمانان</h1>
+            <p>عقد ازدواج آیلین و فرهاد</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-num">@_allGuests.Count</span>
+                <span class="stat-label">کل پاسخ‌ها</span>
+            </div>
+            <div class="stat-card stat-accept">
+                <span class="stat-num">@_allGuests.Count(x => x.IsAttending)</span>
+                <span class="stat-label">حضور دارند</span>
+            </div>
+            <div class="stat-card stat-decline">
+                <span class="stat-num">@_allGuests.Count(x => !x.IsAttending)</span>
+                <span class="stat-label">امکان حضور ندارند</span>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-toolbar">
+                <input type="text"
+                       class="search-input"
+                       placeholder="جستجوی نام مهمان..."
+                       @bind="_search"
+                       @bind:event="oninput" />
+                <button type="button" class="refresh-btn" @onclick="LoadData">
+                    ↻ به‌روزرسانی
+                </button>
+            </div>
+
+            @if (!FilteredGuests.Any())
+            {
+                <div class="empty-state">
+                    هنوز پاسخی ثبت نشده یا موردی یافت نشد.
+                </div>
+            }
+            else
+            {
+                <div class="table-scroll-box">
+                    <table class="guests-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 60px;">ردیف</th>
+                                <th>نام و نام خانوادگی</th>
+                                <th style="width: 130px;">وضعیت حضور</th>
+                                <th style="width: 150px;">زمان ثبت</th>
+                                <th style="width: 90px; text-align: center;">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var index = 1;
+                            }
+                            @foreach (var item in FilteredGuests)
+                            {
+                                <tr>
+                                    <td>@(index++)</td>
+                                    <td class="guest-name">@item.FullName</td>
+                                    <td>
+                                        @if (item.IsAttending)
+                                        {
+                                            <span class="badge badge-ok">حضور می‌یابد</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-no">عدم حضور</span>
+                                        }
+                                    </td>
+                                    <td class="guest-date">@item.SubmittedAt.ToString("yyyy/MM/dd - HH:mm")</td>
+                                    <td style="text-align: center;">
+                                        <button type="button"
+                                                class="delete-btn"
+                                                title="حذف این مورد"
+                                                @onclick="() => DeleteGuest(item)">
+                                            🗑️ حذف
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    /* فعال‌سازی اسکرول مستقل و روان برای کل صفحه مدیریت مهمانان */
+    .guests-scroll-viewport {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        background: #f3efe9;
+        padding: 32px 16px 80px;
+        font-family: "Vazirmatn", Tahoma, sans-serif;
+        color: #2b221e;
+        user-select: text !important;
+        -webkit-user-select: text !important;
+        z-index: 100;
+    }
+
+    .guests-container {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .guests-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+        .guests-header h1 {
+            margin: 0;
+            color: #782b39;
+            font-size: 1.55rem;
+            font-weight: 700;
+        }
+
+        .guests-header p {
+            margin: 6px 0 0;
+            color: #9a7b5c;
+            font-size: 0.92rem;
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        border: 1px solid #e6dacb;
+        border-radius: 16px;
+        padding: 16px 10px;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(70, 50, 30, 0.05);
+    }
+
+    .stat-num {
+        display: block;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #2b221e;
+    }
+
+    .stat-accept .stat-num {
+        color: #1f7a4c;
+    }
+
+    .stat-decline .stat-num {
+        color: #b8323c;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: #7a6a5f;
+        margin-top: 4px;
+        display: block;
+    }
+
+    .table-card {
+        background: #ffffff;
+        border: 1px solid #e6dacb;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 10px 26px rgba(70, 50, 30, 0.06);
+    }
+
+    .table-toolbar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .search-input {
+        flex: 1;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid #dcd0c0;
+        font-family: inherit;
+        font-size: 0.88rem;
+        outline: none;
+    }
+
+        .search-input:focus {
+            border-color: #782b39;
+        }
+
+    .refresh-btn {
+        padding: 10px 16px;
+        border-radius: 12px;
+        border: 1px solid #dfd1bf;
+        background: #782b39;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity 0.2s;
+    }
+
+        .refresh-btn:hover {
+            opacity: 0.92;
+        }
+
+    /* اسکرول داخلی جدول برای لیست‌های طولانی و موبایل */
+    .table-scroll-box {
+        width: 100%;
+        max-height: 62vh;
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid #f0e8dd;
+        border-radius: 12px;
+    }
+
+    .guests-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        min-width: 560px;
+    }
+
+        .guests-table thead th {
+            position: sticky;
+            top: 0;
+            background: #fbf8f3;
+            z-index: 2;
+            padding: 12px 10px;
+            text-align: right;
+            border-bottom: 1px solid #eee5d9;
+            color: #6e5d52;
+            font-weight: 600;
+        }
+
+        .guests-table td {
+            padding: 12px 10px;
+            text-align: right;
+            border-bottom: 1px solid #f2ebe1;
+            vertical-align: middle;
+        }
+
+        .guests-table tbody tr:hover {
+            background: #fdfaf6;
+        }
+
+    .guest-name {
+        font-weight: 600;
+        color: #261e1b;
+        line-height: 1.6;
+    }
+
+    .guest-date {
+        color: #8c7b70;
+        font-size: 0.8rem;
+        direction: ltr;
+        text-align: right;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-ok {
+        background: #e7f6ed;
+        color: #1f7a4c;
+    }
+
+    .badge-no {
+        background: #fdebec;
+        color: #b8323c;
+    }
+
+    .delete-btn {
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid #f3c6c9;
+        background: #fff5f5;
+        color: #c4313e;
+        font-family: inherit;
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+        .delete-btn:hover {
+            background: #c4313e;
+            color: #ffffff;
+            border-color: #c4313e;
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 32px;
+        color: #8c7b70;
+    }
+
+    @@media (max-width: 600px) {
+        .stats-grid {
+            gap: 8px;
+        }
+
+        .stat-num {
+            font-size: 1.35rem;
+        }
+
+        .table-card {
+            padding: 12px;
+        }
+    }
+</style>
+
+@code {
+    private List<RsvpRecord> _allGuests = [];
+    private string _search = "";
+
+    private IEnumerable<RsvpRecord> FilteredGuests =>
+        string.IsNullOrWhiteSpace(_search)
+            ? _allGuests
+            : _allGuests.Where(x => x.FullName.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _allGuests = await RsvpService.GetAllAsync();
+    }
+
+    private async Task DeleteGuest(RsvpRecord item)
+    {
+        var confirmed = await Js.InvokeAsync<bool>("confirm", $"آیا از حذف پیام «{item.FullName}» مطمئن هستید؟");
+        if (!confirmed) return;
+
+        await RsvpService.DeleteResponseAsync(item.FullName, item.SubmittedAt);
+        await LoadData();
+    }
+}
